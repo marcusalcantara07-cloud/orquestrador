@@ -1,54 +1,29 @@
 # Orquestrador
 
-Skill para entender o estado de um projeto, planejar a próxima fase e preparar um prompt claro para o agente executor.
-
-## O que faz
-
-- Trabalha com um projeto por conversa e consulta as instruções e a documentação que já existem nele.
-- Resume o estado, lacunas e riscos com base em arquivos e evidências.
-- Define uma fase por vez, com resultado desejado e critérios de aceite verificáveis.
-- Orienta validação ponta a ponta dos fluxos usados por pessoas.
-- Ajusta as recomendações para projetos Android/Gradle, sites e apps desktop.
-
-O orquestrador é uma skill de planejamento: ele não altera arquivos, executa código ou faz commits.
-
-## Como usar
-
-Abra o projeto e inicie a conversa em **Plan** no OpenCode. Chame a skill com `@orquestrador`.
-
-No Codex, chame `$orquestrador`.
-
-Exemplo de pedido:
-
-> Analise o estado deste projeto e prepare o prompt da próxima fase para o executor. Inclua critérios de aceite e um checklist manual. Não faça alterações.
+Skill que planeja um projeto por sessão e prepara prompts de uma fase por vez para um agente executor, sem alterar arquivos.
 
 ## Instalação
 
-### Usar neste projeto
+Copie a pasta `.agents/skills/orquestrador` para o diretório de skills do agente:
 
-Abra o repositório no Codex ou no OpenCode. A skill já fica em:
+- No projeto: `.agents/skills/orquestrador/`
+- Para todos os projetos: `~/.agents/skills/orquestrador/`
 
-```text
-.agents/skills/orquestrador/SKILL.md
-```
+A pasta deve conter o arquivo `SKILL.md`.
 
-### Instalar para todos os projetos
+## Uso
 
-Copie esse arquivo para `~/.agents/skills/orquestrador/SKILL.md`. O Codex e o OpenCode podem descobrir skills nesse diretório global.
+- **OpenCode:** abra uma conversa no modo **Plan** e chame `@orquestrador`.
+- **Codex:** chame `$orquestrador`.
 
-No Windows PowerShell, depois de clonar este repositório:
+## Memória do projeto
 
-```powershell
-$destination = Join-Path $HOME '.agents\skills\orquestrador'
-New-Item -ItemType Directory -Force -Path $destination | Out-Null
-Copy-Item '.\.agents\skills\orquestrador\SKILL.md' (Join-Path $destination 'SKILL.md')
-```
+Antes de planejar, a skill verifica na raiz `PRD.md`, `decisoes.md`, `mistakes.md`, `design.md`, `changelog.md` e `AGENTS.md`. Ela também aceita documentação equivalente já existente no projeto, sem exigir arquivos duplicados.
 
-No macOS ou Linux:
+## Limites
 
-```sh
-mkdir -p "$HOME/.agents/skills/orquestrador"
-cp .agents/skills/orquestrador/SKILL.md "$HOME/.agents/skills/orquestrador/SKILL.md"
-```
+A skill não executa tarefas, não altera arquivos, não faz build e não faz commits. Ela analisa o projeto e prepara instruções para o executor.
 
-Depois de instalar, inicie uma nova conversa e use `@orquestrador` no Plan do OpenCode ou `$orquestrador` no Codex.
+## Licença
+
+Licenciado sob MIT. Consulte o arquivo [LICENSE](LICENSE).
