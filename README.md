@@ -4,17 +4,41 @@ Skill que planeja um projeto por sessão e prepara prompts de uma fase por vez p
 
 ## Instalação
 
-Copie a pasta `.agents/skills/orquestrador` para o diretório de skills do agente:
+### Usar neste projeto
 
-- No projeto: `.agents/skills/orquestrador/`
-- Para todos os projetos: `~/.agents/skills/orquestrador/`
+Ao abrir este repositório no Codex ou no OpenCode, a skill fica disponível em:
 
-A pasta deve conter o arquivo `SKILL.md`.
+```text
+.agents/skills/orquestrador/SKILL.md
+```
 
-## Uso
+### Instalar para todos os projetos
 
-- **OpenCode:** abra uma conversa no modo **Plan** e chame `@orquestrador`.
+Copie o arquivo `SKILL.md` para `~/.agents/skills/orquestrador/`. Depois de clonar este repositório, os comandos são:
+
+No Windows PowerShell:
+
+```powershell
+$destination = Join-Path $HOME '.agents\skills\orquestrador'
+New-Item -ItemType Directory -Force -Path $destination | Out-Null
+Copy-Item '.\.agents\skills\orquestrador\SKILL.md' (Join-Path $destination 'SKILL.md')
+```
+
+No macOS ou Linux:
+
+```sh
+mkdir -p "$HOME/.agents/skills/orquestrador"
+cp .agents/skills/orquestrador/SKILL.md "$HOME/.agents/skills/orquestrador/SKILL.md"
+```
+
+## Como usar
+
+- **OpenCode:** abra uma conversa em modo **Plan** e chame `@orquestrador`.
 - **Codex:** chame `$orquestrador`.
+
+Exemplo de pedido:
+
+> Analise o estado deste projeto e prepare o prompt da próxima fase para o executor. Inclua critérios de aceite e um checklist manual. Não faça alterações.
 
 ## Memória do projeto
 
